@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
   before_action :load_current_user
   before_action :authenticate_user!
-  # skip_before_action :authenticate_user!, only: []
+  before_action :authorize_user!
 
   private
 
@@ -17,8 +17,15 @@ class ApplicationController < ActionController::Base
 
   def authenticate_user!
     return if Current.user
+    redirect_to root_path
+  end
 
-    # redirect_to root_path
+  def authorize_user!
+    return unless params[:user_id].present?
+    
+    unless Current.user.id == params[:user_id].to_i
+      redirect_to root_path, alert: "Not authorised."
+    end
   end
 
 end

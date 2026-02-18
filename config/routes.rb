@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
-  scope '/:user_id', as: 'user' do
+
+  scope "/:user_id", constraints: { user_id: /\d+/ }, as: 'user' do
     controller :todos do
       get    'todos',          action: :index,            as: 'todos'
       get    'todos/new',      action: :new,              as: 'new_todo'
@@ -15,13 +16,9 @@ Rails.application.routes.draw do
 
   controller :static_pages do
     get 'about',   action: :about
-    get 'home',    action: :home
   end
 
   controller :sessions do
-    get 'sign_in', action: :sign_in
-    get 'sign_out', action: :sign_out
-
     post 'sign_in', action: :create
     delete 'sign_out', action: :destroy
   end

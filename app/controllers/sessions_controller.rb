@@ -25,7 +25,7 @@ class SessionsController < ApplicationController
     # Deleting the user is for device based auth only
     Current.user&.destroy
     cookies.delete(:device_token)
-    redirect_to sign_in_path 
+    redirect_to root_path
   end
 
   private
